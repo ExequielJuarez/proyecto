@@ -1,0 +1,7 @@
+<% if (flash) { %>
+<div class="flash flash--<%= flash.tipo || 'info' %>" role="status" data-flash>
+  <i class="fa-solid <%= flash.tipo === 'ok' ? 'fa-circle-check' : flash.tipo === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info' %>"></i>
+  <span><%= flash.texto %></span>
+  <button type="button" aria-label="Cerrar" data-cerrar-flash><i class="fa-solid fa-xmark"></i></button>
+</div>
+<% } %>

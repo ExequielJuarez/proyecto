@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% const tituloFinal = tituloSeo || (titulo ? titulo + ' · GoodGame' : 'GoodGame · Juegos online gratis');
+     const descFinal = descripcionMeta || 'Juegos online gratis para jugar sin descargar, en PC y celular.'; %>
+  <title><%= tituloFinal %></title>
+  <meta name="description" content="<%= descFinal %>">
+  <% if (noindex) { %><meta name="robots" content="noindex, follow"><% } else { %><meta name="robots" content="index, follow, max-image-preview:large"><% } %>
+  <link rel="canonical" href="<%= canonical %>">
+  <% if (typeof relPrev !== 'undefined' && relPrev) { %><link rel="prev" href="<%= relPrev %>"><% } %>
+  <% if (typeof relNext !== 'undefined' && relNext) { %><link rel="next" href="<%= relNext %>"><% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= sitio.nombre %>">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="<%= tituloFinal %>">
+  <meta property="og:description" content="<%= descFinal %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= ogImage || sitio.url + '/img/logo.png' %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0a12">
+  <% if (jsonLd) { %><script type="application/ld+json"><%- jsonLd %></script><% } %>
+  <link rel="icon" href="/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/css/main.css">
+  <% if (typeof sinAnuncios === 'undefined' || !sinAnuncios) { %>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= ads.client %>" crossorigin="anonymous"></script>
+  <% } %>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <%- include('header') %>
+  <%- include('flash') %>
+
+  <% const conAnuncios = typeof sinAnuncios === 'undefined' || !sinAnuncios; %>
+  <div class="layout <%= conAnuncios ? 'layout--ads' : '' %>">
+    <% if (conAnuncios) { %>
+    <aside class="ad-lateral ad-lateral--izq" aria-label="Publicidad">
+      <%- include('ad', { nombre: 'lateralIzquierdo', formato: 'lateral' }) %>
+    </aside>
+    <% } %>
+    <main class="contenido" id="contenido">

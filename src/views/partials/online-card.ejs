@@ -1,0 +1,10 @@
+<a href="/jugar/<%= g.slug %>" class="ocard" data-online-card data-titulo="<%= g.titulo.toLowerCase() %>" data-cat="<%= g.categoria %>">
+  <div class="ocard__media">
+    <img src="<%= g.thumb %>" alt="<%= g.titulo %>" loading="lazy" referrerpolicy="no-referrer">
+    <span class="ocard__play"><i class="fa-solid fa-play"></i></span>
+  </div>
+  <div class="ocard__body">
+    <h3 class="ocard__title"><%= g.titulo %></h3>
+    <span class="ocard__cat"><%= g.categoria %></span>
+  </div>
+</a>

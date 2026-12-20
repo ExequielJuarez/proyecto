@@ -1,0 +1,130 @@
+<%- include('../partials/top') %>
+<% const galeria = [juego.portada, ...juego.imagenes].filter(Boolean); %>
+
+<section class="game-hero">
+  <img class="game-hero__bg" src="/img/products/<%= juego.imagenes[0] || juego.portada %>" alt="">
+  <div class="game-hero__shade"></div>
+  <div class="game-hero__content">
+    <nav class="breadcrumb" aria-label="Ruta">
+      <a href="/">Inicio</a><i class="fa-solid fa-chevron-right"></i>
+      <a href="/juegos?categoria=<%= encodeURIComponent(juego.categoria) %>"><%= juego.categoria %></a><i class="fa-solid fa-chevron-right"></i>
+      <span><%= juego.nombre %></span>
+    </nav>
+    <h1 class="game-hero__title"><%= juego.nombre %></h1>
+    <div class="chips">
+      <span class="chip chip--primary"><%= juego.categoria %></span>
+      <span class="chip"><i class="fa-brands fa-<%= juego.plataforma === 'android' ? 'android' : 'windows' %>"></i> <%= PLATAFORMAS[juego.plataforma] %></span>
+      <% if (juego.anio) { %><span class="chip"><i class="fa-regular fa-calendar"></i> <%= juego.anio %></span><% } %>
+      <% if (juego.desarrollador) { %><span class="chip"><i class="fa-solid fa-code"></i> <%= juego.desarrollador %></span><% } %>
+    </div>
+    <div class="hero__actions">
+      <a href="#descargas" class="btn btn--primary btn--lg"><i class="fa-solid fa-download"></i> Ir a descargas</a>
+      <% if (esAdmin) { %><a href="/admin/juegos/<%= juego.id %>/editar" class="btn btn--glass btn--lg"><i class="fa-solid fa-pen"></i> Editar</a><% } %>
+    </div>
+  </div>
+</section>
+
+<div class="game-layout">
+  <div class="game-main">
+    <section class="panel">
+      <div class="gallery" data-gallery>
+        <button type="button" class="gallery__main" data-gallery-open aria-label="Ampliar imagen">
+          <img src="/img/products/<%= galeria[0] %>" alt="<%= juego.nombre %>" data-gallery-main>
+          <span class="gallery__zoom"><i class="fa-solid fa-expand"></i></span>
+        </button>
+        <% if (galeria.length > 1) { %>
+        <div class="gallery__thumbs">
+          <% galeria.forEach((img, i) => { %>
+            <button type="button" class="gallery__thumb <%= i === 0 ? 'is-active' : '' %>" data-gallery-thumb="/img/products/<%= img %>" aria-label="Captura <%= i + 1 %>">
+              <img src="/img/products/<%= img %>" alt="" loading="lazy">
+            </button>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title"><i class="fa-solid fa-book-open"></i> De qué trata</h2>
+      <p class="prose"><%= juego.descripcion %></p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title"><i class="fa-solid fa-microchip"></i> Requisitos del sistema</h2>
+      <% if (juego.requisitosMinimos.length || juego.requisitosRecomendados.length) { %>
+      <div class="reqs">
+        <div class="reqs__col">
+          <h3>Mínimos</h3>
+          <ul><% juego.requisitosMinimos.forEach(r => { const [k, ...v] = r.split(':'); %>
+            <li><% if (v.length) { %><span><%= k %></span><strong><%= v.join(':').trim() %></strong><% } else { %><strong><%= r %></strong><% } %></li>
+          <% }) %></ul>
+        </div>
+        <div class="reqs__col reqs__col--rec">
+          <h3>Recomendados</h3>
+          <ul><% juego.requisitosRecomendados.forEach(r => { const [k, ...v] = r.split(':'); %>
+            <li><% if (v.length) { %><span><%= k %></span><strong><%= v.join(':').trim() %></strong><% } else { %><strong><%= r %></strong><% } %></li>
+          <% }) %></ul>
+        </div>
+      </div>
+      <% } else { %>
+        <p class="muted">Este juego no tiene requisitos publicados. Si es un juego de consola, vas a necesitar un emulador.</p>
+      <% } %>
+    </section>
+  </div>
+
+  <aside class="game-side">
+    <section class="panel download-box" id="descargas">
+      <h2 class="panel__title"><i class="fa-solid fa-cloud-arrow-down"></i> Descargas</h2>
+      <dl class="specs">
+        <div><dt>Plataforma</dt><dd><%= PLATAFORMAS[juego.plataforma] %></dd></div>
+        <% if (juego.peso) { %><div><dt>Peso</dt><dd><%= juego.peso %></dd></div><% } %>
+        <% if (juego.version) { %><div><dt>Versión</dt><dd><%= juego.version %></dd></div><% } %>
+        <% if (juego.anio) { %><div><dt>Año</dt><dd><%= juego.anio %></dd></div><% } %>
+      </dl>
+      <% if (juego.links.length) { %>
+        <div class="dl-links">
+          <% juego.links.forEach(l => { const s = l.servidor.toLowerCase(); %>
+            <a href="<%= l.url %>" target="_blank" rel="noopener nofollow" class="dl-btn dl-btn--<%= s.includes('mega') ? 'mega' : s.includes('media') ? 'mediafire' : s.includes('drive') ? 'drive' : 'otro' %>">
+              <i class="<%= s.includes('drive') ? 'fa-brands fa-google-drive' : 'fa-solid fa-cloud-arrow-down' %>"></i>
+              <span><small>Descargar desde</small><%= l.servidor %></span>
+              <i class="fa-solid fa-arrow-up-right-from-square dl-btn__go"></i>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty empty--sm">
+          <i class="fa-solid fa-hourglass-half"></i>
+          <p>Los enlaces de descarga estarán disponibles muy pronto.</p>
+        </div>
+      <% } %>
+      <a href="/ayuda#como-descargar" class="help-link"><i class="fa-regular fa-circle-question"></i> ¿Cómo descargo e instalo?</a>
+    </section>
+
+    <div class="game-side__ad">
+      <%- include('../partials/ad', { nombre: 'descarga', formato: 'cuadro' }) %>
+    </div>
+  </aside>
+</div>
+
+<% if (relacionados.length) { %>
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow">Te puede gustar</span>
+      <h2 class="section__title">Juegos parecidos</h2>
+    </div>
+  </div>
+  <div class="grid">
+    <% relacionados.forEach(j => { %><%- include('../partials/card', { j }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<div class="lightbox" data-lightbox hidden>
+  <button type="button" class="lightbox__close" aria-label="Cerrar" data-lightbox-close><i class="fa-solid fa-xmark"></i></button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Anterior" data-lightbox-prev><i class="fa-solid fa-chevron-left"></i></button>
+  <img src="" alt="" data-lightbox-img>
+  <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Siguiente" data-lightbox-next><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<%- include('../partials/bottom') %>

@@ -1,0 +1,79 @@
+<%- include('../partials/top') %>
+
+<section class="home-hero">
+  <div class="home-hero__text">
+    <span class="eyebrow"><i class="fa-solid fa-bolt"></i> <%= total %> juegos · Sin descargas</span>
+    <h1 class="home-hero__title">Juegos online <span class="grad">gratis</span></h1>
+    <p class="home-hero__sub">Elegí un juego y jugá al instante desde el navegador, en la PC o en el celular. Sin instalar nada, sin registrarte.</p>
+    <form class="home-search" action="/juegos-online" method="GET" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="q" placeholder="¿A qué querés jugar? Ej: fútbol, autos, zombies…" aria-label="Buscar juegos online">
+      <button class="btn btn--primary" type="submit">Buscar</button>
+    </form>
+    <div class="home-hero__tags">
+      <% colecciones.slice(0, 8).forEach(c => { %>
+        <a href="/<%= c.slug %>" class="cat-pill"><i class="fa-solid <%= c.icono %>"></i> <%= c.nombre %></a>
+      <% }) %>
+    </div>
+  </div>
+  <div class="home-hero__collage" aria-hidden="true">
+    <% collage.forEach((g, i) => { %>
+      <a href="/jugar/<%= g.slug %>" class="collage__item collage__item--<%= i %>" tabindex="-1">
+        <img src="<%= g.thumb %>" alt="" referrerpolicy="no-referrer" <%= i > 3 ? 'loading=lazy' : '' %>>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow"><i class="fa-solid fa-fire"></i> Lo más jugado</span>
+      <h2 class="section__title">Juegos populares</h2>
+    </div>
+    <a href="/juegos-online" class="link-more">Ver los <%= total %> <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="ogrid">
+    <% populares.forEach(g => { %><%- include('../partials/online-card', { g }) %><% }) %>
+  </div>
+</section>
+
+<div class="section">
+  <%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %>
+</div>
+
+<% filas.forEach((f, i) => { %>
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow"><i class="fa-solid <%= f.icono %>"></i> <%= f.cantidad %> juegos</span>
+      <h2 class="section__title"><a href="/<%= f.slug %>"><%= f.h1 %></a></h2>
+    </div>
+    <a href="/<%= f.slug %>" class="link-more">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="row-scroll row-scroll--online">
+    <% f.juegos.forEach(g => { %><%- include('../partials/online-card', { g }) %><% }) %>
+  </div>
+</section>
+<% if (i === 2) { %><div class="section"><%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %></div><% } %>
+<% }) %>
+
+<section class="section">
+  <h2 class="section__title section__title--sm">Todas las categorías</h2>
+  <div class="cat-grid">
+    <% colecciones.forEach(c => { %>
+      <a href="/<%= c.slug %>" class="cat-card">
+        <i class="fa-solid <%= c.icono %>"></i>
+        <span><strong><%= c.nombre %></strong><small><%= c.cantidad %> juegos</small></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section seo-text panel">
+  <h2>Juegos online gratis en GoodGame</h2>
+  <p>En GoodGame reunimos más de <%= Math.floor(total / 50) * 50 %> <strong>juegos online gratis</strong> que se juegan directamente en el navegador, sin descargar ni instalar nada. Funcionan en la computadora y en el celular, así que podés jugar desde donde quieras.</p>
+  <p>Tenemos <a href="/juegos-de-armas">juegos de armas</a> y disparos, <a href="/juegos-de-2-jugadores">juegos de 2 jugadores</a> para desafiar a un amigo, <a href="/juegos-de-futbol">juegos de fútbol</a>, <a href="/juegos-de-carreras">juegos de carreras</a> y <a href="/juegos-de-autos">de autos</a>, <a href="/juegos-de-puzzle">juegos de puzzle</a> para pensar, <a href="/juegos-de-zombies">juegos de zombies</a> y mucho más. Sumamos juegos nuevos todo el tiempo.</p>
+</section>
+
+<%- include('../partials/bottom') %>

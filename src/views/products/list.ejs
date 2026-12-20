@@ -1,0 +1,40 @@
+<%- include('../partials/top') %>
+
+<section class="page-head">
+  <span class="eyebrow"><%= juegos.length %> <%= juegos.length === 1 ? 'juego' : 'juegos' %></span>
+  <h1 class="page-title"><%= titulo %></h1>
+  <div class="tabs">
+    <a href="/juegos<%= categoria ? '?categoria=' + encodeURIComponent(categoria) : '' %>" class="tab <%= !plataforma ? 'is-active' : '' %>">Todas</a>
+    <a href="/juegos/windows<%= categoria ? '?categoria=' + encodeURIComponent(categoria) : '' %>" class="tab <%= plataforma === 'windows' ? 'is-active' : '' %>"><i class="fa-brands fa-windows"></i> Windows</a>
+    <a href="/juegos/android<%= categoria ? '?categoria=' + encodeURIComponent(categoria) : '' %>" class="tab <%= plataforma === 'android' ? 'is-active' : '' %>"><i class="fa-brands fa-android"></i> Android</a>
+  </div>
+  <div class="cat-strip">
+    <% const base = plataforma ? '/juegos/' + plataforma : '/juegos'; %>
+    <a href="<%= base %>" class="cat-pill <%= !categoria ? 'is-active' : '' %>">Todas</a>
+    <% categorias.forEach(c => { %>
+      <a href="<%= base %>?categoria=<%= encodeURIComponent(c.nombre) %>" class="cat-pill <%= categoria === c.nombre ? 'is-active' : '' %>"><%= c.nombre %> <span><%= c.cantidad %></span></a>
+    <% }) %>
+  </div>
+</section>
+
+<% if (juegos.length) { %>
+  <div class="grid">
+    <% juegos.forEach((j, i) => { %>
+      <%- include('../partials/card', { j }) %>
+      <% if (i === 7 && juegos.length > 10) { %><div class="grid__ad"><%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %></div><% } %>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="empty">
+    <i class="fa-solid fa-ghost"></i>
+    <h2>No encontramos juegos</h2>
+    <p>Probá con otra palabra o mirá todo el catálogo.</p>
+    <a href="/juegos" class="btn btn--primary">Ver todos los juegos</a>
+  </div>
+<% } %>
+
+<div class="section">
+  <%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %>
+</div>
+
+<%- include('../partials/bottom') %>

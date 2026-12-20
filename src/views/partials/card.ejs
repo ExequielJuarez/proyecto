@@ -1,0 +1,14 @@
+<a href="/product/detail/<%= j.id %>" class="card">
+  <div class="card__media">
+    <img src="/img/products/<%= j.portada %>" alt="<%= j.nombre %>" loading="lazy">
+    <span class="card__platform" title="<%= PLATAFORMAS[j.plataforma] %>">
+      <i class="fa-brands fa-<%= j.plataforma === 'android' ? 'android' : 'windows' %>"></i>
+    </span>
+    <span class="card__cta"><i class="fa-solid fa-download"></i> Ver descarga</span>
+  </div>
+  <div class="card__body">
+    <span class="card__cat"><%= j.categoria %></span>
+    <h3 class="card__title"><%= j.nombre %></h3>
+    <span class="card__meta"><%= [j.anio, j.peso].filter(Boolean).join(' · ') || PLATAFORMAS[j.plataforma] %></span>
+  </div>
+</a>

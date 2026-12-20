@@ -1,41 +1,35 @@
-    <article class="artf1">
-
-    </article>
-    
-    
-    <article class="articf2">
-    <section class="sectionf1">
-        <img class="imglogo" src="/img/Black_and_White_Viking_Gamer_Logo__1_-removebg-preview (1).png" alt="">
-    </section>
-    
-    <section class="sectionf2">
-        
-    
-        <ul>
-            <li class="item">
-              <a href="#">
-                <i class="fa-brands fa-instagram icon"></i>
-              </a>
-            </li>
-            <li class="item">
-              <a href="#">
-                <i class="fa-brands fa-facebook-f icon"></i>
-              </a>
-            </li>
-            <li class="item">
-              <a href="#">
-                <i class="fa-brands fa-youtube icon"></i>
-              </a>
-            </li>
-            <li class="item">
-              <a href="#">
-                <i class="fa-brands fa-x-twitter icon"></i>
-              </a>
-            </li>
-          </ul>
-    </section>
-
-    <section class="sectionf3">
-      ©Copyright-Derechos Reservados
-    </section>
-</article>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="/img/logo.png" alt="GoodGame" width="170" height="51">
+      <p>Juegos online gratis para jugar al instante desde el navegador, sin descargar nada. En la PC o en el celular.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Juegos online</h4>
+      <a href="/">Inicio</a>
+      <a href="/juegos-online">Todos los juegos</a>
+      <% coleccionesMenu.slice(0, 5).forEach(c => { %><a href="/<%= c.slug %>"><%= c.h1.replace(' online', '') %></a><% }) %>
+    </div>
+    <div class="footer__col">
+      <h4>Más categorías</h4>
+      <% coleccionesMenu.slice(5, 12).forEach(c => { %><a href="/<%= c.slug %>"><%= c.h1.replace(' online', '') %></a><% }) %>
+    </div>
+    <div class="footer__col">
+      <h4>Soporte</h4>
+      <a href="/ayuda">Ayuda</a>
+      <a href="/terminos">Términos de uso</a>
+      <% if (!usuario) { %><a href="/users/register">Crear cuenta</a><% } %>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <%= new Date().getFullYear() %> GoodGame. Todos los derechos reservados.</span>
+    <span>Hecho con <i class="fa-solid fa-heart"></i> para gamers</span>
+  </div>
+</footer>

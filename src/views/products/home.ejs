@@ -1,113 +1,123 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<%- include('../partials/top') %>
 
-    <%-include('../partials/head.ejs')%>
-</head>
-<body>
-    <header>
-        <%-include('../partials/header.ejs')%>
-    </header>
-    
-
-    <main>
-
-        
-
-        <h1>Descarga Tus Juegos Favoritos</h1> <br>
-        <article class="primerArticulo">
-            <div class="contArticulo">
-
-                <section class="imgPrincipal">
-                    <img class="img1" src="/img/imgP.jpeg"  alt="">
-                </section>
-                
-                <section class="imgSecundarias">
-                    <img class="img2" src="/img/cuphead_screenshot_0001.png" alt="">
-                    <img class="img2" src="/img/OIP (1).jpg" alt="">
-                </section>
-                
-                <section class="descipcion1">
-                    <img class="img3" src="/img/Captura de pantalla (77).png" alt="">
-                </section>
-                
-            </div>
-        </article>
-
-        <h2>Otros Juegos</h2>
-        <div class="contArticulo2">
-               
-            <div class="container">
-                <% for(let i = 0; i < 8; i++) { %>
-                    
-                  <a href="../../../product/detail/<%=products[i].id %>" class="card">
-                    <img class="background" src="/img/products/<%=products[i].img1%>" alt="">
-              
-                    <div class="card-content">
-                      <div class="profile-image">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2">
-                          <line x1="6" x2="10" y1="11" y2="11" />
-                          <line x1="8" x2="8" y1="9" y2="13" />
-                          <line x1="15" x2="15.01" y1="12" y2="12" />
-                          <line x1="18" x2="18.01" y1="10" y2="10" />
-                          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
-                        </svg>
-                      </div>
-              
-                      <h3 class="titlefin"><%=products[i].NombreJuego%>
-                    </div>
-                    <div class="backdrop"></div>
-                </a>
-                <% } %>
-              </div>
-
+<section class="hero" data-carousel aria-roledescription="carrusel" aria-label="Juegos destacados">
+  <div class="hero__track">
+    <% destacados.forEach((j, i) => { %>
+    <article class="hero__slide <%= i === 0 ? 'is-active' : '' %>" data-slide aria-hidden="<%= i !== 0 %>">
+      <img class="hero__bg" src="/img/products/<%= j.imagenes[0] || j.portada %>" alt="" <%= i === 0 ? '' : 'loading=lazy' %>>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <span class="eyebrow"><i class="fa-solid fa-fire"></i> Destacado</span>
+        <h1 class="hero__title"><%= j.nombre %></h1>
+        <div class="chips">
+          <span class="chip"><%= j.categoria %></span>
+          <span class="chip"><i class="fa-brands fa-<%= j.plataforma === 'android' ? 'android' : 'windows' %>"></i> <%= PLATAFORMAS[j.plataforma] %></span>
+          <% if (j.anio) { %><span class="chip"><%= j.anio %></span><% } %>
         </div>
-
-        <div class="contArticulo3">
-          <% let num = 0;%>
-          <% for(let j = 0; j < 3; j++) { %>
-
-               
-            <div class="container">
-                <% for(let i = 0; i < 3; i++) { %>
-                    
-                  <a href="../../../product/detail/<%=products[num].id %>" class="card">
-                    <img class="background" src="/img/products/<%=products[num].img1%>" alt="">
-              
-                    <div class="card-content">
-                      <div class="profile-image">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2">
-                          <line x1="6" x2="10" y1="11" y2="11" />
-                          <line x1="8" x2="8" y1="9" y2="13" />
-                          <line x1="15" x2="15.01" y1="12" y2="12" />
-                          <line x1="18" x2="18.01" y1="10" y2="10" />
-                          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
-                        </svg>
-                      </div>
-              
-                      <h3 class="titlefin"><%=products[num].NombreJuego%>
-                    </div>
-                    <div class="backdrop"></div>
-                </a>
-                <% num++;%>
-                <% } %>
-              </div>
-
-              <% } %>
+        <p class="hero__desc"><%= j.descripcion.length > 170 ? j.descripcion.slice(0, 170) + '…' : j.descripcion %></p>
+        <div class="hero__actions">
+          <a href="/product/detail/<%= j.id %>#descargas" class="btn btn--primary btn--lg"><i class="fa-solid fa-download"></i> Descargar</a>
+          <a href="/product/detail/<%= j.id %>" class="btn btn--glass btn--lg">Ver detalles</a>
         </div>
+      </div>
+    </article>
+    <% }) %>
+  </div>
 
+  <% if (destacados.length > 1) { %>
+  <div class="hero__thumbs" role="tablist">
+    <% destacados.forEach((j, i) => { %>
+      <button type="button" class="hero__thumb <%= i === 0 ? 'is-active' : '' %>" data-goto="<%= i %>" role="tab" aria-label="Ver <%= j.nombre %>">
+        <img src="/img/products/<%= j.portada %>" alt="" loading="lazy">
+        <span><%= j.nombre %></span>
+        <i class="hero__progress"></i>
+      </button>
+    <% }) %>
+  </div>
+  <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Anterior" data-prev><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="hero__arrow hero__arrow--next" type="button" aria-label="Siguiente" data-next><i class="fa-solid fa-chevron-right"></i></button>
+  <% } %>
+</section>
 
-        
+<section class="section">
+  <div class="cat-strip">
+    <a href="/juegos" class="cat-pill cat-pill--all"><i class="fa-solid fa-gamepad"></i> Todos <span><%= total %></span></a>
+    <% categorias.forEach(c => { %>
+      <a href="/juegos?categoria=<%= encodeURIComponent(c.nombre) %>" class="cat-pill"><%= c.nombre %> <span><%= c.cantidad %></span></a>
+    <% }) %>
+  </div>
+</section>
 
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow">Novedades</span>
+      <h2 class="section__title">Recién agregados</h2>
+    </div>
+    <a href="/juegos" class="link-more">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="grid">
+    <% recientes.forEach(j => { %><%- include('../partials/card', { j }) %><% }) %>
+  </div>
+</section>
 
-        
+<% if (online.length) { %>
+<section class="section">
+  <div class="online-banner">
+    <div>
+      <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Sin descargas</span>
+      <h2 class="section__title">Jugá online ahora</h2>
+      <p class="muted"><%= totalOnline %> juegos gratis que se abren al toque en el navegador.</p>
+    </div>
+    <a href="/juegos-online" class="btn btn--primary"><i class="fa-solid fa-play"></i> Ver todos</a>
+  </div>
+  <div class="ogrid ogrid--home">
+    <% online.forEach(g => { %><%- include('../partials/online-card', { g }) %><% }) %>
+  </div>
+</section>
+<% } %>
 
+<div class="section">
+  <%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %>
+</div>
 
-    </main>
+<% if (windows.length) { %>
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow"><i class="fa-brands fa-windows"></i> PC</span>
+      <h2 class="section__title">Para Windows</h2>
+    </div>
+    <a href="/juegos/windows" class="link-more">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="row-scroll">
+    <% windows.forEach(j => { %><%- include('../partials/card', { j }) %><% }) %>
+  </div>
+</section>
+<% } %>
 
-    <footer>
-        <%-include('../partials/footer.ejs')%>
-    </footer>
-    
-</body>
-</html>
+<% if (android.length) { %>
+<section class="section">
+  <div class="section__head">
+    <div>
+      <span class="eyebrow"><i class="fa-brands fa-android"></i> Móvil</span>
+      <h2 class="section__title">Para Android</h2>
+    </div>
+    <a href="/juegos/android" class="link-more">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="row-scroll">
+    <% android.forEach(j => { %><%- include('../partials/card', { j }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="features">
+    <div class="feature"><i class="fa-solid fa-bolt"></i><div><strong>Enlaces directos</strong><span>Mega, MediaFire y más, sin vueltas.</span></div></div>
+    <div class="feature"><i class="fa-solid fa-microchip"></i><div><strong>Requisitos claros</strong><span>Sabé antes si tu PC lo corre.</span></div></div>
+    <div class="feature"><i class="fa-solid fa-rotate"></i><div><strong>Siempre actualizado</strong><span>Juegos nuevos todas las semanas.</span></div></div>
+    <div class="feature"><i class="fa-solid fa-life-ring"></i><div><strong>¿Enlace caído?</strong><span><a href="/ayuda#enlace-caido">Avisanos</a> y lo reponemos.</span></div></div>
+  </div>
+</section>
+
+<%- include('../partials/bottom') %>

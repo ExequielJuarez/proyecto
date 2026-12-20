@@ -1,39 +1,78 @@
-     
+<header class="header" data-header>
+  <div class="header__inner">
+    <button class="header__burger" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-    <section class="part1nav">
-        
-        <section class="burguerMenu">
-            <img class="imglogoprin" src="/img/Black_and_White_Viking_Gamer_Logo__1_-removebg-preview (1).png" alt="">
-        </section>
-    
-        <form class="barra-busqueda-header" action="../../../product/search" method="GET"  >
-    
-            <div class="input-wrapper">
-                <input class="input" type="text" placeholder="Buscar...gil">
-                <button class="button-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-              </div>
-    
-        </form>
+    <a href="/" class="header__logo" aria-label="GoodGame, inicio">
+      <img src="/img/logo.png" alt="GoodGame" width="150" height="45">
+    </a>
 
-        <section class="menuhamburguesa">
-            <i class="fa-solid fa-bars iconburguer"></i>
-        </section>
-        
-    </section> 
+    <nav class="nav" data-menu aria-label="Categorías de juegos">
+      <a href="/" class="nav__link <%= rutaActual === '/' ? 'is-active' : '' %>"><i class="fa-solid fa-house"></i> Inicio</a>
+      <% menuOnline.forEach(c => { %>
+        <a href="/<%= c.slug %>" class="nav__link <%= rutaActual === '/' + c.slug ? 'is-active' : '' %>"><i class="fa-solid <%= c.icono %>"></i> <%= c.nombre %></a>
+      <% }) %>
+      <div class="nav__dropdown" data-dropdown>
+        <button type="button" class="nav__link" aria-expanded="false" data-dropdown-toggle>
+          Más <i class="fa-solid fa-chevron-down nav__chev"></i>
+        </button>
+        <div class="dropdown dropdown--grid" data-dropdown-menu>
+          <% coleccionesMenu.filter(c => !menuOnline.some(m => m.slug === c.slug)).forEach(c => { %>
+            <a href="/<%= c.slug %>" class="dropdown__item"><i class="fa-solid <%= c.icono %>"></i> <%= c.nombre %></a>
+          <% }) %>
+          <% if (sitio.descargasActivas || esAdmin) { %>
+            <a href="/descargas" class="dropdown__item"><i class="fa-solid fa-download"></i> Descargas<% if (!sitio.descargasActivas) { %> (oculto)<% } %></a>
+          <% } %>
+          <a href="/juegos-online" class="dropdown__item dropdown__item--all">Todos los juegos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
 
+      <div class="nav__auth-mobile">
+        <% if (usuario) { %>
+          <a href="/users/cuenta" class="btn btn--ghost btn--block"><i class="fa-regular fa-user"></i> Mi cuenta</a>
+          <% if (esAdmin) { %><a href="/admin" class="btn btn--ghost btn--block"><i class="fa-solid fa-gauge"></i> Panel</a><% } %>
+          <form action="/users/logout" method="POST"><button class="btn btn--block btn--danger-ghost">Cerrar sesión</button></form>
+        <% } else { %>
+          <a href="/users/login?volver=<%= encodeURIComponent(urlActual) %>" class="btn btn--ghost btn--block">Ingresar</a>
+          <a href="/users/register" class="btn btn--primary btn--block">Crear cuenta</a>
+        <% } %>
+      </div>
+    </nav>
 
-    <section class="part2nav">
-        <section class="navbar">
-            <ul>
-                <a href="/" class="linav">Home</a>
-                <a class="linav">Categorias</a>
-                <a class="linav">Windows</a>
-                <a class="linav">Android</a>
-                <a class="linav">Ayuda</a>
-            </ul>
-        </section>
-    
-        <section class="userIcon">
-            <i class="fa-solid fa-circle-user"></i>
-        </section>
-    </section>
+    <form class="search" action="/juegos-online" method="GET" role="search">
+      <i class="fa-solid fa-magnifying-glass search__icon"></i>
+      <input class="search__input" type="search" name="q" value="<%= q %>" placeholder="Buscar juegos…" aria-label="Buscar juegos" autocomplete="off">
+    </form>
+
+    <div class="header__user">
+      <% if (usuario) { %>
+        <div class="nav__dropdown" data-dropdown>
+          <button type="button" class="avatar-btn" aria-expanded="false" aria-label="Menú de usuario" data-dropdown-toggle>
+            <span class="avatar"><%= usuario.nombre.charAt(0).toUpperCase() %></span>
+            <span class="avatar-btn__name"><%= usuario.nombre %></span>
+            <i class="fa-solid fa-chevron-down nav__chev"></i>
+          </button>
+          <div class="dropdown dropdown--right" data-dropdown-menu>
+            <div class="dropdown__head">
+              <strong><%= usuario.nombre %></strong>
+              <small><%= usuario.email %></small>
+            </div>
+            <a href="/users/cuenta" class="dropdown__item"><i class="fa-regular fa-user"></i> Mi cuenta</a>
+            <% if (esAdmin) { %>
+              <a href="/admin" class="dropdown__item"><i class="fa-solid fa-gauge"></i> Panel de administración</a>
+              <a href="/admin/juegos/nuevo" class="dropdown__item"><i class="fa-solid fa-plus"></i> Publicar juego</a>
+            <% } %>
+            <form action="/users/logout" method="POST">
+              <button class="dropdown__item dropdown__item--danger"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
+            </form>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/users/login?volver=<%= encodeURIComponent(urlActual) %>" class="btn btn--ghost btn--sm">Ingresar</a>
+        <a href="/users/register" class="btn btn--primary btn--sm">Crear cuenta</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" data-menu-overlay></div>

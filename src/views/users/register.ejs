@@ -1,0 +1,56 @@
+<%- include('../partials/top', { sinAnuncios: true }) %>
+
+<section class="auth">
+  <div class="auth__art">
+    <img src="/img/products/gta1.jpg" alt="">
+    <div class="auth__art-text">
+      <img src="/img/logo.png" alt="GoodGame" width="170" height="51">
+      <h2>Sumate a GoodGame</h2>
+      <p>Creá tu cuenta gratis en menos de un minuto.</p>
+    </div>
+  </div>
+
+  <div class="auth__card">
+    <h1 class="auth__title">Crear cuenta</h1>
+    <p class="auth__sub">¿Ya tenés cuenta? <a href="/users/login<%= volver !== '/' ? '?volver=' + encodeURIComponent(volver) : '' %>">Iniciá sesión</a></p>
+
+    <form action="/users/register" method="POST" class="form" novalidate>
+      <input type="hidden" name="volver" value="<%= volver %>">
+      <div class="field <%= errors.nombre ? 'has-error' : '' %>">
+        <label for="nombre">Nombre de usuario</label>
+        <div class="input-icon"><i class="fa-regular fa-user"></i>
+          <input id="nombre" name="nombre" type="text" value="<%= old.nombre || '' %>" autocomplete="nickname" maxlength="30" placeholder="Cómo te vamos a ver" required autofocus>
+        </div>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'nombre' }) %>
+      </div>
+      <div class="field <%= errors.email ? 'has-error' : '' %>">
+        <label for="email">Email</label>
+        <div class="input-icon"><i class="fa-regular fa-envelope"></i>
+          <input id="email" name="email" type="email" value="<%= old.email || '' %>" autocomplete="email" placeholder="tu@email.com" required>
+        </div>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'email' }) %>
+      </div>
+      <div class="field <%= errors.password ? 'has-error' : '' %>">
+        <label for="password">Contraseña</label>
+        <div class="input-icon"><i class="fa-solid fa-lock"></i>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8, con letras y números" required data-pass-meter>
+          <button type="button" class="input-icon__toggle" aria-label="Mostrar contraseña" data-toggle-pass><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <div class="meter" data-meter><span></span></div>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'password' }) %>
+      </div>
+      <div class="field <%= errors.confirmar ? 'has-error' : '' %>">
+        <label for="confirmar">Repetí la contraseña</label>
+        <div class="input-icon"><i class="fa-solid fa-lock"></i>
+          <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" placeholder="••••••••" required>
+        </div>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'confirmar' }) %>
+      </div>
+      <label class="check <%= errors.terminos ? 'has-error' : '' %>"><input type="checkbox" name="terminos" value="1"> <span>Acepto los <a href="/terminos" target="_blank">términos de uso</a></span></label>
+      <%- include('../partials/campo-error', { errs: errors, campo: 'terminos' }) %>
+      <button class="btn btn--primary btn--block btn--lg" type="submit">Crear mi cuenta</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/bottom', { sinAnuncios: true }) %>

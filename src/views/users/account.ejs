@@ -1,0 +1,65 @@
+<%- include('../partials/top', { sinAnuncios: true }) %>
+
+<section class="account">
+  <div class="account__head panel">
+    <span class="avatar avatar--xl"><%= cuenta.nombre.charAt(0).toUpperCase() %></span>
+    <div>
+      <h1 class="page-title"><%= cuenta.nombre %></h1>
+      <p class="muted"><%= cuenta.email %> · Miembro desde <%= new Date(cuenta.creado).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }) %></p>
+    </div>
+    <span class="badge <%= cuenta.rol === 'admin' ? 'badge--admin' : '' %>"><%= cuenta.rol === 'admin' ? 'Administrador' : 'Usuario' %></span>
+  </div>
+
+  <% if (esAdmin) { %>
+  <a href="/admin" class="panel admin-shortcut">
+    <i class="fa-solid fa-gauge"></i>
+    <div><strong>Panel de administración</strong><span>Publicá juegos, editá enlaces y mirá los usuarios.</span></div>
+    <i class="fa-solid fa-arrow-right"></i>
+  </a>
+  <% } %>
+
+  <div class="account__grid">
+    <form action="/users/cuenta" method="POST" class="panel form" novalidate>
+      <input type="hidden" name="_method" value="PUT">
+      <h2 class="panel__title"><i class="fa-regular fa-id-card"></i> Mis datos</h2>
+      <div class="field <%= errors.nombre ? 'has-error' : '' %>">
+        <label for="nombre">Nombre de usuario</label>
+        <input id="nombre" name="nombre" type="text" value="<%= old.nombre %>" maxlength="30" required>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'nombre' }) %>
+      </div>
+      <div class="field">
+        <label for="emailRO">Email</label>
+        <input id="emailRO" type="email" value="<%= cuenta.email %>" disabled>
+      </div>
+      <button class="btn btn--primary" type="submit">Guardar cambios</button>
+    </form>
+
+    <form action="/users/cuenta/clave" method="POST" class="panel form" novalidate>
+      <input type="hidden" name="_method" value="PUT">
+      <h2 class="panel__title"><i class="fa-solid fa-key"></i> Cambiar contraseña</h2>
+      <div class="field <%= erroresClave.actual ? 'has-error' : '' %>">
+        <label for="actual">Contraseña actual</label>
+        <input id="actual" name="actual" type="password" autocomplete="current-password" required>
+        <%- include('../partials/campo-error', { errs: erroresClave, campo: 'actual' }) %>
+      </div>
+      <div class="field <%= erroresClave.nueva ? 'has-error' : '' %>">
+        <label for="nueva">Nueva contraseña</label>
+        <input id="nueva" name="nueva" type="password" autocomplete="new-password" placeholder="Mínimo 8, con letras y números" required data-pass-meter>
+        <div class="meter" data-meter><span></span></div>
+        <%- include('../partials/campo-error', { errs: erroresClave, campo: 'nueva' }) %>
+      </div>
+      <div class="field <%= erroresClave.confirmar ? 'has-error' : '' %>">
+        <label for="confirmar">Repetí la nueva contraseña</label>
+        <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" required>
+        <%- include('../partials/campo-error', { errs: erroresClave, campo: 'confirmar' }) %>
+      </div>
+      <button class="btn btn--primary" type="submit">Cambiar contraseña</button>
+    </form>
+  </div>
+
+  <form action="/users/logout" method="POST" class="account__logout">
+    <button class="btn btn--danger-ghost"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
+  </form>
+</section>
+
+<%- include('../partials/bottom', { sinAnuncios: true }) %>

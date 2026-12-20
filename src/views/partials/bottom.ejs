@@ -1,0 +1,18 @@
+    </main>
+    <% if (typeof sinAnuncios === 'undefined' || !sinAnuncios) { %>
+    <aside class="ad-lateral ad-lateral--der" aria-label="Publicidad">
+      <%- include('ad', { nombre: 'lateralDerecho', formato: 'lateral' }) %>
+    </aside>
+    <% } %>
+  </div>
+
+  <%- include('footer') %>
+
+  <% if ((typeof sinAnuncios === 'undefined' || !sinAnuncios) && (ads.slots.inferior || ads.mostrarEspacios)) { %>
+  <div class="ad-inferior" data-ad-inferior hidden>
+    <button class="ad-inferior__cerrar" type="button" aria-label="Cerrar anuncio" data-cerrar-ad><i class="fa-solid fa-xmark"></i></button>
+    <%- include('ad', { nombre: 'inferior', formato: 'inferior' }) %>
+  </div>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<%- include('../partials/top') %>
+
+<nav class="breadcrumb play-crumb" aria-label="Ruta">
+  <a href="/">Inicio</a><i class="fa-solid fa-chevron-right"></i>
+  <span><%= coleccionActual ? coleccionActual.h1 : 'Juegos online' %></span>
+</nav>
+
+<section class="online-hero">
+  <div class="online-hero__text">
+    <span class="eyebrow"><i class="fa-solid <%= coleccionActual ? coleccionActual.icono : 'fa-bolt' %>"></i> Gratis · Sin descargas</span>
+    <h1 class="page-title"><%= h1 %></h1>
+    <p class="muted"><%= intro %></p>
+  </div>
+  <div class="online-hero__stat"><strong><%= total %></strong><span><%= total === 1 ? 'juego' : 'juegos' %> para jugar ya</span></div>
+</section>
+
+<div class="online-tools">
+  <div class="cat-strip">
+    <a href="/juegos-online" class="cat-pill <%= !coleccionActual && !q ? 'is-active' : '' %>"><i class="fa-solid fa-gamepad"></i> Todos</a>
+    <% colecciones.forEach(c => { %>
+      <a href="/<%= c.slug %>" class="cat-pill <%= coleccionActual && coleccionActual.slug === c.slug ? 'is-active' : '' %>"><i class="fa-solid <%= c.icono %>"></i> <%= c.nombre %> <span><%= c.cantidad %></span></a>
+    <% }) %>
+  </div>
+  <form class="filter" action="/juegos-online" method="get" role="search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" name="q" value="<%= q %>" placeholder="Buscar entre todos los juegos…" aria-label="Buscar juegos" maxlength="60">
+  </form>
+</div>
+
+<% if (pag.items.length) { %>
+<% if (pag.total > 1) { %><p class="muted pager-info">Página <%= pag.actual %> de <%= pag.total %> · juegos <%= (pag.actual - 1) * 96 + 1 %>–<%= (pag.actual - 1) * 96 + pag.items.length %> de <%= total %></p><% } %>
+<div class="ogrid">
+  <% pag.items.forEach((g, i) => { %>
+    <%- include('../partials/online-card', { g }) %>
+    <% if ((i + 1) % 24 === 0 && i + 1 < pag.items.length) { %>
+      <div class="ogrid__ad"><%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %></div>
+    <% } %>
+  <% }) %>
+</div>
+<%- include('../partials/pager', { pag }) %>
+<% } %>
+
+<div class="empty" <%= pag.items.length ? 'hidden' : '' %>>
+  <i class="fa-solid fa-ghost"></i>
+  <h2>No encontramos juegos</h2>
+  <p>Probá con otra palabra o elegí una categoría.</p>
+  <a href="/juegos-online" class="btn btn--primary">Ver todos los juegos</a>
+</div>
+
+<div class="section">
+  <%- include('../partials/ad', { nombre: 'banner', formato: 'banner' }) %>
+</div>
+
+<% if (coleccionActual && pag.actual === 1) { %>
+<section class="section seo-text panel">
+  <h2><%= coleccionActual.h1 %> gratis</h2>
+  <p><%= coleccionActual.descripcion %> En GoodGame tenés <%= total %> <%= coleccionActual.h1.toLowerCase().replace(' online', '') %> para elegir, y sumamos nuevos todo el tiempo.</p>
+  <p>¿Querés otra cosa? Mirá también
+    <% colecciones.filter(c => c.slug !== coleccionActual.slug).slice(0, 5).forEach((c, i, arr) => { %><a href="/<%= c.slug %>"><%= c.h1.replace(' online', '').toLowerCase() %></a><%= i < arr.length - 2 ? ', ' : i === arr.length - 2 ? ' y ' : '.' %><% }) %>
+  </p>
+</section>
+<% } %>
+
+<%- include('../partials/bottom') %>

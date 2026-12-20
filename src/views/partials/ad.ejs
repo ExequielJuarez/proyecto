@@ -1,0 +1,16 @@
+<%# Bloque de anuncio. Parámetros: nombre (clave en config/ads.js) y formato: lateral | banner | inferior %>
+<% const slot = ads.slots[nombre];
+   const medidas = { lateral: '160 × 600', banner: '728 × 90', inferior: '728 × 90', cuadro: '300 × 250' }; %>
+<% if (slot) { %>
+  <div class="ad ad--<%= formato %>">
+    <ins class="adsbygoogle" style="display:block"
+      data-ad-client="<%= ads.client %>" data-ad-slot="<%= slot %>"
+      <% if (formato === 'lateral') { %>data-ad-format="vertical"<% } else { %>data-ad-format="auto" data-full-width-responsive="true"<% } %>></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+<% } else if (ads.mostrarEspacios) { %>
+  <div class="ad ad--<%= formato %> ad--vacio">
+    <span>Espacio publicitario</span>
+    <small><%= medidas[formato] || '' %></small>
+  </div>
+<% } %>

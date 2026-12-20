@@ -1,0 +1,66 @@
+<%- include('../partials/top', { sinAnuncios: true }) %>
+
+<section class="page-head page-head--row">
+  <div>
+    <span class="eyebrow">Administración</span>
+    <h1 class="page-title">Panel</h1>
+  </div>
+  <a href="/admin/juegos/nuevo" class="btn btn--primary"><i class="fa-solid fa-plus"></i> Publicar juego</a>
+</section>
+
+<div class="stats">
+  <div class="stat"><i class="fa-solid fa-gamepad"></i><div><strong><%= juegos.length %></strong><span>Juegos publicados</span></div></div>
+  <div class="stat"><i class="fa-solid fa-users"></i><div><strong><%= usuarios.length %></strong><span>Usuarios registrados</span></div></div>
+  <div class="stat <%= sinLinks ? 'stat--warn' : '' %>"><i class="fa-solid fa-link-slash"></i><div><strong><%= sinLinks %></strong><span>Juegos sin enlaces</span></div></div>
+</div>
+
+<section class="panel">
+  <h2 class="panel__title"><i class="fa-solid fa-list"></i> Juegos</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Juego</th><th>Categoría</th><th>Plataforma</th><th>Enlaces</th><th></th></tr></thead>
+      <tbody>
+        <% juegos.forEach(j => { %>
+        <tr>
+          <td>
+            <a href="/product/detail/<%= j.id %>" class="table__game">
+              <img src="/img/products/<%= j.portada %>" alt="">
+              <span><%= j.nombre %><% if (j.destacado) { %> <i class="fa-solid fa-star table__star" title="Destacado"></i><% } %></span>
+            </a>
+          </td>
+          <td><%= j.categoria %></td>
+          <td><%= PLATAFORMAS[j.plataforma] %></td>
+          <td><% if (j.links.length) { %><span class="badge badge--ok"><%= j.links.length %></span><% } else { %><span class="badge badge--warn">Sin enlaces</span><% } %></td>
+          <td class="table__actions">
+            <a href="/admin/juegos/<%= j.id %>/editar" class="icon-btn" aria-label="Editar <%= j.nombre %>"><i class="fa-solid fa-pen"></i></a>
+            <form action="/admin/juegos/<%= j.id %>?_method=DELETE" method="POST" data-confirm="¿Borrar “<%= j.nombre %>”? No se puede deshacer.">
+              <button class="icon-btn icon-btn--danger" aria-label="Borrar <%= j.nombre %>"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="panel__title"><i class="fa-solid fa-users"></i> Usuarios</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Usuario</th><th>Email</th><th>Rol</th><th>Alta</th></tr></thead>
+      <tbody>
+        <% usuarios.forEach(u => { %>
+        <tr>
+          <td><span class="table__user"><span class="avatar avatar--sm"><%= u.nombre.charAt(0).toUpperCase() %></span><%= u.nombre %></span></td>
+          <td><%= u.email %></td>
+          <td><span class="badge <%= u.rol === 'admin' ? 'badge--admin' : '' %>"><%= u.rol === 'admin' ? 'Admin' : 'Usuario' %></span></td>
+          <td><%= new Date(u.creado).toLocaleDateString('es-AR') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/bottom', { sinAnuncios: true }) %>

@@ -1,0 +1,118 @@
+<%- include('../partials/top', { sinAnuncios: true }) %>
+<% const accion = editando ? '/admin/juegos/' + juego.id + '?_method=PUT' : '/admin/juegos'; %>
+
+<section class="page-head page-head--row">
+  <div>
+    <a href="/admin" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al panel</a>
+    <h1 class="page-title"><%= editando ? 'Editar juego' : 'Publicar juego' %></h1>
+  </div>
+</section>
+
+<% if (Object.keys(errors).length) { %>
+  <div class="alert alert--error"><i class="fa-solid fa-circle-exclamation"></i> Revisá los campos marcados.</div>
+<% } %>
+
+<form action="<%= accion %>" method="POST" enctype="multipart/form-data" class="admin-form" novalidate>
+  <div class="admin-form__main">
+    <section class="panel form">
+      <h2 class="panel__title">Información</h2>
+      <div class="field <%= errors.nombre ? 'has-error' : '' %>">
+        <label for="nombre">Nombre del juego</label>
+        <input id="nombre" name="nombre" value="<%= juego.nombre || '' %>" maxlength="80" required>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'nombre' }) %>
+      </div>
+      <div class="field <%= errors.descripcion ? 'has-error' : '' %>">
+        <label for="descripcion">De qué trata</label>
+        <textarea id="descripcion" name="descripcion" rows="6" required><%= juego.descripcion || '' %></textarea>
+        <%- include('../partials/campo-error', { errs: errors, campo: 'descripcion' }) %>
+      </div>
+      <div class="form__row">
+        <div class="field <%= errors.categoria ? 'has-error' : '' %>">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria">
+            <option value="">Elegí…</option>
+            <% categoriasMenu.forEach(c => { %><option <%= juego.categoria === c ? 'selected' : '' %>><%= c %></option><% }) %>
+          </select>
+          <%- include('../partials/campo-error', { errs: errors, campo: 'categoria' }) %>
+        </div>
+        <div class="field <%= errors.plataforma ? 'has-error' : '' %>">
+          <label for="plataforma">Plataforma</label>
+          <select id="plataforma" name="plataforma">
+            <% Object.entries(PLATAFORMAS).forEach(([k, v]) => { %><option value="<%= k %>" <%= juego.plataforma === k ? 'selected' : '' %>><%= v %></option><% }) %>
+          </select>
+        </div>
+      </div>
+      <div class="form__row form__row--4">
+        <div class="field"><label for="desarrollador">Desarrollador</label><input id="desarrollador" name="desarrollador" value="<%= juego.desarrollador || '' %>"></div>
+        <div class="field <%= errors.anio ? 'has-error' : '' %>"><label for="anio">Año</label><input id="anio" name="anio" type="number" value="<%= juego.anio || '' %>"><%- include('../partials/campo-error', { errs: errors, campo: 'anio' }) %></div>
+        <div class="field"><label for="peso">Peso</label><input id="peso" name="peso" value="<%= juego.peso || '' %>" placeholder="Ej: 4.5 GB"></div>
+        <div class="field"><label for="version">Versión</label><input id="version" name="version" value="<%= juego.version || '' %>" placeholder="Ej: v1.2"></div>
+      </div>
+    </section>
+
+    <section class="panel form">
+      <h2 class="panel__title">Enlaces de descarga</h2>
+      <%- include('../partials/campo-error', { errs: errors, campo: 'links' }) %>
+      <div class="links-editor" data-links>
+        <% (juego.links.length ? juego.links : [{ servidor: '', url: '' }]).forEach(l => { %>
+        <div class="links-editor__row" data-link-row>
+          <input name="linkServidor" value="<%= l.servidor %>" placeholder="Servidor (Mega, MediaFire…)" aria-label="Servidor">
+          <input name="linkUrl" value="<%= l.url %>" placeholder="https://…" aria-label="Enlace">
+          <button type="button" class="icon-btn icon-btn--danger" aria-label="Quitar enlace" data-link-remove><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <% }) %>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" data-link-add><i class="fa-solid fa-plus"></i> Agregar enlace</button>
+    </section>
+
+    <section class="panel form">
+      <h2 class="panel__title">Requisitos</h2>
+      <p class="muted">Uno por línea. Ej: <code>RAM: 8 GB</code></p>
+      <div class="form__row">
+        <div class="field"><label for="requisitosMinimos">Mínimos</label><textarea id="requisitosMinimos" name="requisitosMinimos" rows="6"><%= (juego.requisitosMinimos || []).join('\n') %></textarea></div>
+        <div class="field"><label for="requisitosRecomendados">Recomendados</label><textarea id="requisitosRecomendados" name="requisitosRecomendados" rows="6"><%= (juego.requisitosRecomendados || []).join('\n') %></textarea></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="admin-form__side">
+    <section class="panel form">
+      <h2 class="panel__title">Portada</h2>
+      <label class="upload <%= errors.portada ? 'has-error' : '' %>">
+        <img src="<%= juego.portada ? '/img/products/' + juego.portada : '' %>" alt="" data-preview <%= juego.portada ? '' : 'hidden' %>>
+        <span class="upload__hint" <%= juego.portada ? 'hidden' : '' %>><i class="fa-regular fa-image"></i> Elegí una imagen</span>
+        <input type="file" name="portada" accept="image/*" data-preview-input>
+      </label>
+      <%- include('../partials/campo-error', { errs: errors, campo: 'portada' }) %>
+    </section>
+
+    <section class="panel form">
+      <h2 class="panel__title">Capturas</h2>
+      <% if (juego.imagenes && juego.imagenes.length && editando) { %>
+        <div class="shots">
+          <% juego.imagenes.forEach(img => { %>
+            <label class="shot"><img src="/img/products/<%= img %>" alt=""><span><input type="checkbox" name="quitarImagen" value="<%= img %>"> Quitar</span></label>
+          <% }) %>
+        </div>
+      <% } %>
+      <input type="file" name="imagenes" accept="image/*" multiple class="file-input">
+      <p class="muted">Hasta 6 imágenes de 5 MB.</p>
+      <%- include('../partials/campo-error', { errs: errors, campo: 'imagenes' }) %>
+    </section>
+
+    <section class="panel form">
+      <label class="check"><input type="checkbox" name="destacado" value="1" <%= juego.destacado ? 'checked' : '' %>> <span>Mostrar en el carrusel del inicio</span></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><%= editando ? 'Guardar cambios' : 'Publicar' %></button>
+    </section>
+  </aside>
+</form>
+
+<template data-link-template>
+  <div class="links-editor__row" data-link-row>
+    <input name="linkServidor" placeholder="Servidor (Mega, MediaFire…)" aria-label="Servidor">
+    <input name="linkUrl" placeholder="https://…" aria-label="Enlace">
+    <button type="button" class="icon-btn icon-btn--danger" aria-label="Quitar enlace" data-link-remove><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</template>
+
+<%- include('../partials/bottom', { sinAnuncios: true }) %>

@@ -1,0 +1,17 @@
+<%# Paginación numerada: 1 … 4 5 [6] 7 8 … 20 %>
+<% if (pag.total > 1) {
+  const nums = [];
+  for (let n = 1; n <= pag.total; n++) {
+    if (n === 1 || n === pag.total || Math.abs(n - pag.actual) <= 2) nums.push(n);
+    else if (nums[nums.length - 1] !== '…') nums.push('…');
+  } %>
+<nav class="pager" aria-label="Páginas">
+  <% if (pag.actual > 1) { %><a class="pager__btn" href="<%= pag.url(pag.actual - 1) %>" rel="prev"><i class="fa-solid fa-chevron-left"></i> <span>Anterior</span></a><% } %>
+  <% nums.forEach(n => { %>
+    <% if (n === '…') { %><span class="pager__gap">…</span>
+    <% } else if (n === pag.actual) { %><span class="pager__num is-active" aria-current="page"><%= n %></span>
+    <% } else { %><a class="pager__num" href="<%= pag.url(n) %>"><%= n %></a><% } %>
+  <% }) %>
+  <% if (pag.actual < pag.total) { %><a class="pager__btn" href="<%= pag.url(pag.actual + 1) %>" rel="next"><span>Siguiente</span> <i class="fa-solid fa-chevron-right"></i></a><% } %>
+</nav>
+<% } %>
