@@ -217,6 +217,8 @@
     iframe.title = document.title;
     iframe.allow = 'autoplay; fullscreen; gamepad; clipboard-write';
     iframe.allowFullscreen = true;
+    // GameMonetize reconoce las partidas por el dominio que las abre: siempre se envía el origen del sitio
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.setAttribute('scrolling', 'no');
     frame.appendChild(iframe);
     cover.remove();
