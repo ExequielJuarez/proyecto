@@ -1,5 +1,6 @@
-<%# Bloque de anuncio. Parámetros: nombre (clave en config/ads.js) y formato: lateral | banner | inferior %>
+<%# Bloque de anuncio. Parámetros: nombre (clave en config/ads.js o 'nativo') y formato: lateral | banner | inferior | cuadro %>
 <% const slot = ads.slots[nombre];
+   const at = ads.adsterra;
    const medidas = { lateral: '160 × 600', banner: '728 × 90', inferior: '728 × 90', cuadro: '300 × 250' }; %>
 <% if (slot) { %>
   <div class="ad ad--<%= formato %>">
@@ -8,6 +9,14 @@
       <% if (formato === 'lateral') { %>data-ad-format="vertical"<% } else { %>data-ad-format="auto" data-full-width-responsive="true"<% } %>></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+<% } else if (at.activo && nombre === 'nativo' && at.nativo) { %>
+  <%# Native Banner: se carga cuando el visitante llega a esa parte de la página (main.js) %>
+  <div class="ad ad--nativo" data-adsterra-nativo="<%= at.nativo %>" data-src="<%= at.nativoSrc(at.nativo) %>"></div>
+<% } else if (at.activo) { %>
+  <% const opciones = (ads.tamanos[formato] || []).filter(t => at.banners[t]).map(t => t + ':' + at.banners[t]); %>
+  <% if (opciones.length) { %>
+  <div class="ad ad--<%= formato %> ad--adsterra" data-adsterra="<%= opciones.join(',') %>" data-src="<%= at.bannerSrc('{key}') %>"></div>
+  <% } %>
 <% } else if (ads.mostrarEspacios) { %>
   <div class="ad ad--<%= formato %> ad--vacio">
     <span>Espacio publicitario</span>

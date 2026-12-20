@@ -3,8 +3,19 @@ const productService = require('../data/productService');
 const onlineGameService = require('../data/onlineGameService');
 const ads = require('../config/ads');
 const sitio = require('../config/sitio');
+const fs = require('fs');
+const path = require('path');
+
+// Agrega ?v=<fecha de modificación> a los archivos de /public para que el navegador
+// baje la versión nueva cuando cambian (y use la guardada mientras no cambien)
+const PUBLIC = path.join(__dirname, '..', '..', 'public');
+const version = (archivo) => {
+  try { return archivo + '?v=' + Math.floor(fs.statSync(path.join(PUBLIC, archivo)).mtimeMs).toString(36); }
+  catch { return archivo; }
+};
 
 module.exports = (req, res, next) => {
+  res.locals.asset = version;
   // SEO: cada página puede pisar estos valores al hacer res.render(...)
   res.locals.titulo = null;
   res.locals.tituloSeo = null;

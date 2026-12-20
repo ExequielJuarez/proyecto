@@ -236,3 +236,74 @@
       : '<i class="fa-solid fa-expand"></i> <span>Pantalla completa</span>';
   });
 })();
+
+/* ---------- Anuncios de Adsterra ---------- */
+// Se pega el código tal como lo da Adsterra (atOptions + script) dentro de cada espacio.
+// Como atOptions es una variable global, los banners se cargan de a uno: el siguiente
+// recién arranca cuando terminó de cargar el anterior. Cada espacio se carga cuando está
+// por aparecer en pantalla, con el tamaño más grande que entra.
+(() => {
+  const banners = [...document.querySelectorAll('[data-adsterra]')];
+  const nativo = document.querySelector('[data-adsterra-nativo]');
+  if (!banners.length && !nativo) return;
+  const clave = /^[a-f0-9]{32}$/;
+  const fuente = /^https:\/\/[a-z0-9.-]+\/\d+\/[a-f0-9]{32}$/;
+
+  const cola = [];
+  let ocupado = false;
+  const siguiente = () => {
+    if (ocupado || !cola.length) return;
+    ocupado = true;
+    const { el, opcion, src } = cola.shift();
+    window.atOptions = { key: opcion.key, format: 'iframe', height: opcion.h, width: opcion.w, params: {} };
+    const s = document.createElement('script');
+    s.setAttribute('data-cfasync', 'false');
+    s.src = src;
+    let listo = false;
+    const fin = () => { if (listo) return; listo = true; ocupado = false; siguiente(); };
+    s.onload = fin;
+    s.onerror = fin;
+    setTimeout(fin, 6000); // si el script tarda demasiado, no frena a los demás
+    el.style.minHeight = opcion.h + 'px';
+    el.appendChild(s);
+  };
+
+  const cargarBanner = (el) => {
+    const ancho = el.clientWidth;
+    if (!ancho) return; // espacio oculto (por ejemplo, laterales en pantallas chicas)
+    const opcion = el.dataset.adsterra.split(',').map((o) => {
+      const [medida, key] = o.split(':');
+      const [w, h] = medida.split('x').map(Number);
+      return { w, h, key };
+    }).find((o) => o.w <= ancho && clave.test(o.key));
+    if (!opcion) return;
+    const src = el.dataset.src.replace('{key}', opcion.key);
+    if (!fuente.test(src)) return;
+    cola.push({ el, opcion, src });
+    siguiente();
+  };
+
+  const cargarNativo = (el) => {
+    const key = el.dataset.adsterraNativo;
+    if (!clave.test(key) || !fuente.test(el.dataset.src)) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = el.dataset.src;
+    const box = document.createElement('div');
+    box.id = 'container-' + key;
+    el.append(s, box);
+  };
+
+  const cargar = (el) => (el === nativo ? cargarNativo(el) : cargarBanner(el));
+  const todos = nativo ? [...banners, nativo] : banners;
+  if (!('IntersectionObserver' in window)) return todos.forEach(cargar);
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      cargar(e.target);
+    });
+  }, { rootMargin: '300px 0px' });
+  todos.forEach((el) => io.observe(el));
+})();

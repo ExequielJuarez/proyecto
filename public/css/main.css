@@ -196,6 +196,9 @@ code { background: var(--surface-3); padding: 1px 6px; border-radius: 6px; font-
 .ad--banner { width: 100%; max-width: 970px; min-height: 90px; }
 .ad--cuadro { width: 100%; max-width: 300px; min-height: 250px; }
 .ad--inferior { width: 100%; max-width: 728px; min-height: 90px; }
+.ad--adsterra { display: flex; align-items: center; justify-content: center; }
+.ad--banner.ad--adsterra, .ad--inferior.ad--adsterra { min-height: 50px; }
+.ad--nativo { width: 100%; max-width: 970px; }
 .ad--vacio {
   display: grid; place-content: center; gap: 2px; text-align: center;
   border: 1px dashed var(--border-2); border-radius: var(--radius-sm);
